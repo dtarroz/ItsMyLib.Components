@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from '@storybook/web-components';
-import { Args, SBScalarType, SBType } from '@storybook/csf';
+import { Args, SBScalarType, SBType } from '@storybook/core/csf';
 
 /**
  * Le composant d'interraction dans la documentation
