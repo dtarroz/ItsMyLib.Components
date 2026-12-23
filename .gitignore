@@ -398,3 +398,6 @@ FodyWeavers.xsd
 *storybook.log
 storybook-static/
 dist/
+
+# Macos
+.DS_Store
