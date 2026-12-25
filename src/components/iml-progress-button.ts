@@ -8,12 +8,6 @@ export class ImlProgressButton extends ImlHTMLElement<TypeCustomEventImlProgress
 
     private $button: HTMLButtonElement | null = null;
 
-    /** Le mode de rendu du bouton */
-    @property({ render: true }) mode: 'primary' = 'primary';
-
-    /** L'url de redirection après le clic sur le bouton, seulement si l'événement n'a pas été explicitement annulé */
-    @property() redirectToUrl?: string;
-
     /** L'état du rendu du bouton */
     @property({ render: true }) status: 'active' | 'inactive' | 'disabled' = 'active';
 
@@ -27,7 +21,7 @@ export class ImlProgressButton extends ImlHTMLElement<TypeCustomEventImlProgress
 
     protected override html() {
         const progress = Math.max(0, Math.min(100, this.progress ?? 0));
-        return `<button class="${this.mode} ${this.status}" style="--iml-progress-button-progress: ${progress}%">
+        return `<button class="primary ${this.status}" style="--iml-progress-button-progress: ${progress}%">
                     <div class="progress-track"><div class="progress-fill"></div></div>
                     <span class="button-content"><slot></slot></span>
                 </button>`;
@@ -39,8 +33,6 @@ export class ImlProgressButton extends ImlHTMLElement<TypeCustomEventImlProgress
             if (this.status == 'active') {
                 if (!this.dispatchCustomEvent('iml-progress-button:click', { cancelable: true }))
                     event.preventDefault();
-                else if (this.redirectToUrl)
-                    document.location = this.redirectToUrl;
             }
         });
     }

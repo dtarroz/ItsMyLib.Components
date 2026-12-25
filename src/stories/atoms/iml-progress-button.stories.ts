@@ -6,25 +6,11 @@ const meta = makeMeta({
     description: 'Bouton avec une barre de progression intégrée : sa couleur de fond se remplit en fonction d\'une valeur de progression en pourcentage',
     attributes: [
         {
-            name: 'mode',
-            description: 'Le mode de rendu du bouton',
-            control: 'radio',
-            options: ['primary'],
-            type: 'string',
-            defaultValue: 'primary'
-        },
-        {
             name: 'progress',
             description: 'La valeur de progression du bouton, comprise entre 0 et 100',
             control: 'number',
             type: 'number',
             defaultValue: 0
-        },
-        {
-            name: 'redirect-to-url',
-            description: 'L\'url de redirection après le clic sur le bouton, seulement si l\'événement n\'a pas été explicitement annulé',
-            control: 'text',
-            type: 'string'
         },
         {
             name: 'status',
